@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ljgwsycrgadzsqmimizc.supabase.co; base-uri 'none'; form-action 'none'">
 <title>แผนงานติดตาม พฤกษาวิลล์ 96</title>
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=Mitr:wght@400;500&display=swap" rel="stylesheet">
@@ -23,7 +24,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.35}
 .ringw{position:relative;width:180px}.ringw svg{display:block;transform:rotate(-90deg)}circle{fill:none;stroke-width:15}.r0{stroke:var(--card)}.rd{stroke:var(--mint)}.rg{stroke:var(--sun)}
 .ringw p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.3}.ringw b{font:500 34px/1.2 Mitr,sans-serif}
 #nav{grid-column:1/-1;grid-row:1;display:flex;flex-wrap:wrap;gap:6px}#nav a{padding:9px 18px;border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600}#nav a[aria-current]{background:var(--ink);color:var(--bg)}
-[hidden]{display:none!important}
+[hidden]{display:none!important}#who{margin-inline-start:auto;align-self:center;font-size:14px;font-weight:600}@media(max-width:700px){#who:empty{display:none}#who{margin:0}}
 #f{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 #f button{border:3px solid transparent;border-radius:16px;padding:10px 16px;text-align:start;line-height:1.4}#f b{display:block;font:500 34px/1.25 Mitr,sans-serif}
 #f button[aria-pressed=true]{border-color:var(--ink)}#f .d b{color:light-dark(#1b7d55,#7fdcb0)}#f .g{background:var(--sun);color:#3c2c00}#f .h b{color:var(--pink)}#f .n b{color:var(--blue)}
@@ -32,7 +33,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.35}
 </style>
 <header><div class="w"><div><p>นิติบุคคลหมู่บ้านจัดสรรพฤกษาวิลล์ 96 พหลโยธิน-เพิ่มสิน</p><h1>ภาพรวมงานนิติบุคคล</h1><p>แผนงานติดตาม ธันวาคม 2569 – มกราคม 2570</p></div>
 <div class="ringw"><svg id="ring" viewBox="0 0 120 120" aria-hidden="true"></svg><p><b id="pc"></b><span>เสร็จแล้ว</span></p></div>
-<nav id="nav" aria-label="เมนู"><a href="#overview">ภาพรวม</a><a href="#all-tasks">งานทั้งหมด</a><a href="#photos">รูปหน้างาน</a></nav>
+<nav id="nav" aria-label="เมนู"><a href="#overview">ภาพรวม</a><a href="#all-tasks">งานทั้งหมด</a><a href="#photos">รูปหน้างาน</a><span id="who"></span><button id="adm">เข้าสู่ระบบแอดมิน</button></nav>
 <div id="f"><button data-f="all" aria-pressed="true"><b id="na"></b>งานทั้งหมด</button><button class="d" data-f="d" aria-pressed="false"><b id="nd"></b>เสร็จแล้ว</button><button class="g" data-f="g" aria-pressed="false"><b id="ng"></b>กำลังทำ</button><button class="n" data-f="n" aria-pressed="false"><b id="nn"></b>ยังไม่เริ่ม</button><button class="h" data-f="high" aria-pressed="false"><b id="nh"></b>สำคัญสูง ยังไม่เสร็จ</button></div></div>
 <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C150 0 300 0 450 24S750 52 900 26 1100 4 1200 20V56H0z"/><path d="M0 40C200 14 340 22 520 40S860 58 1000 38 1140 24 1200 34V56H0z"/></svg></header>
 <style>
@@ -63,7 +64,7 @@ article .n{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--b
 <div id="home" class="w"><section><h2>ความคืบหน้าแต่ละหมวด</h2><div id="cats"></div></section>
 <section><h2>งานสำคัญสูงที่ยังไม่เสร็จ</h2><ul id="top"></ul></section>
 <section><h2>ปั๊มที่ชำรุด</h2><div id="pumps"></div></section></div>
-<section id="tasks" class="w"><div class="bar"><div><h2>งานที่ต้องติดตาม</h2><p class="mute" id="msg" role="status">ข้อมูล ณ วันที่ 28 ธันวาคม 2569</p></div></div><div id="list"></div></section>
+<section id="tasks" class="w"><div class="bar"><div><h2>งานที่ต้องติดตาม</h2><p class="mute" id="msg" role="status">กำลังโหลดข้อมูลล่าสุด…</p></div></div><div id="list"></div></section>
 <style>
 #pond{background:var(--aquabg);padding-block:44px 52px}#ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
 #ph>div{background:var(--card);border-radius:20px;overflow:hidden}#ph button{display:block;width:100%;padding:0;border:0;border-radius:0}#ph img{display:block;width:100%;aspect-ratio:1;object-fit:cover}#ph>div>div{padding:16px 20px 22px}#ph h3{color:var(--aqua)}
@@ -90,10 +91,12 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
 <footer class="w mute">เอกสารเลขที่ AP6912-001 จัดทำวันที่ 28/12/2569</footer>
 <style>
 dialog{border:0;border-radius:22px;padding:24px;width:min(520px,calc(100% - 24px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#04101ad0}
-dialog label{display:block;margin:14px 0 4px;font-weight:500}dialog select,dialog textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mute);border-radius:12px;background:var(--bg);font-size:16px}
-.act{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}#save{background:var(--ink);color:var(--bg)}
+dialog label{display:block;margin:14px 0 4px;font-weight:500}dialog input,dialog select,dialog textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mute);border-radius:12px;background:var(--bg);font-size:16px}
+.act{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}#save,#lgo{background:var(--ink);color:var(--bg)}
 #big{width:auto;max-width:96vw;padding:12px;text-align:end}#big img{display:block;max-width:100%;max-height:80vh;margin:0 auto 10px}
 </style>
+<dialog id="lg" aria-labelledby="lt"><form id="lf"><h3 id="lt">เข้าสู่ระบบแอดมิน</h3><label for="lu">ชื่อผู้ใช้</label><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="เช่น MDM0001" required><label for="lp">รหัสผ่าน</label><input id="lp" type="password" autocomplete="current-password" required><p id="le" class="mute" role="alert"></p><div class="act"><button type="button" id="lx">ยกเลิก</button><button id="lgo">เข้าสู่ระบบ</button></div></form></dialog>
+<dialog id="ed" aria-labelledby="et"><h3 id="et"></h3><label for="es">สถานะ</label><select id="es"></select><label for="en">หมายเหตุ / ความคืบหน้า</label><textarea id="en" rows="4" maxlength="1000"></textarea><p class="mute">ทุกคนที่มีลิงก์จะเห็นข้อความนี้ อย่าใส่เลขที่บ้านหรือชื่อบุคคล</p><p id="ee" class="mute" role="alert"></p><div class="act"><button id="cx">ยกเลิก</button><button id="save">บันทึก</button></div></dialog>
 <dialog id="big" aria-label="รูปขยาย"><img alt=""><button>ปิด</button></dialog>
 <script>
 {
@@ -119,7 +122,8 @@ const P=[
 ['office-pump.jpg','ปั๊มเพิ่มแรงดันสำนักงานนิติบุคคล'],
 ['office-pump-label.jpg','ป้ายยี่ห้อปั๊มสำนักงานนิติบุคคล']];
 const G=[[A,'ca','<path d="M5 3h10l4 4v14H5zM9 12h6M9 16h6M9 8h3"/>'],[E,'ce','<path d="M12 3c4 5 6 7.500 6 11a6 6 0 0 1-12 0c0-3.500 2-6 6-11zM9.500 14.500a2.500 2.500 0 0 0 2.500 2.500"/>'],[C,'cc','<path d="M3 11l9-7 9 7M5.500 9.500V20h13V9.500M9 14h6M9 17h6"/>']];
-let U={},filt='all';
+const API='https://ljgwsycrgadzsqmimizc.supabase.co',KEY='sb_publishable_YW79qO6NZpoFnUdeb5hqYA__JO8n9cR',ADM={mdm0001:'คุณวิโรจน์',mdm0103:'คุณพิมพ์กุญช์'},SK='ps96-admin-session';
+let U={},filt='all',admin=false,ses=null,cur=null;
 const get=t=>{const u=U[t.id]||{};return{...t,s:S.includes(u.status)?u.status:t.s,n:typeof u.note==='string'?u.note:t.n||'',at:u.at}};
 const cl=s=>s===D?'d':s===N?'':'g';
 function draw(){
@@ -131,16 +135,36 @@ function draw(){
  $('cats').innerHTML=G.map(([g,k,ic])=>{const l=a.filter(x=>x.g===g),n=f=>l.filter(f).length;return`<a class="${k}" href="#all-tasks"><div class="gh"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><h3>${g}</h3><span>${l.length} งาน</span></div><div class="sb">${['d','g',''].map(c=>l.filter(x=>cl(x.s)===c).map(()=>`<i class="${c}"></i>`).join('')).join('')}</div>เสร็จ ${n(x=>x.s===D)} · กำลังทำ ${n(x=>cl(x.s)==='g')} · ยังไม่เริ่ม ${n(x=>x.s===N)}</a>`}).join('');
  $('top').innerHTML=a.filter(F.high).map(x=>`<li><b>${x.t}</b><span class="mute">${x.o}</span><span class="st ${cl(x.s)}">${x.s}</span></li>`).join('')||'<li>งานสำคัญสูงเสร็จครบแล้ว</li>';
  $('pumps').innerHTML=a.filter(x=>x.img!=null).map(x=>`<a href="#photos"><img src="${P[x.img][0]}" alt=""${x.img===3?' style="object-position:50% 80%"':''}><div><b>${x.t.replace(/ชำรุด/,'').replace(/\s+/g,' ').trim()}</b><span class="st ${cl(x.s)}">${x.s}</span></div></a>`).join('');
- $('list').innerHTML=G.map(([g,k,ic])=>{const r=v.filter(x=>x.g===g),all=a.filter(x=>x.g===g),dn=all.filter(x=>x.s===D).length;return`<section class="col ${k}"><div class="gh"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><h3>${g}</h3><span>เสร็จ ${dn}/${all.length}</span></div>`+(r.map(x=>`<article>${x.img!=null?`<button class="th" data-img="${x.img}" aria-label="ขยายรูป ${P[x.img][1]}"><img src="${P[x.img][0]}" alt=""${x.img===3?' style="object-position:50% 80%"':''}></button>`:''}<div class="tg"><span class="st ${cl(x.s)}">${x.s}</span><span class="pr p${['สูง','กลาง','ต่ำ'].indexOf(x.p)}">สำคัญ${x.p}</span></div><h4>${x.t}</h4><p class="mute">${x.k} · ผู้รับผิดชอบ: ${x.o}</p>${x.n?`<p class="n">${esc(x.n)}</p>`:''}<div class="ft"><span class="mute">${x.at?'อัปเดต '+esc(new Date(x.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})):''}</span></div></article>`).join('')||'<p class="em">ไม่มีงานในตัวกรองนี้</p>')+'</section>'}).join('');
+ $('list').innerHTML=G.map(([g,k,ic])=>{const r=v.filter(x=>x.g===g),all=a.filter(x=>x.g===g),dn=all.filter(x=>x.s===D).length;return`<section class="col ${k}"><div class="gh"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><h3>${g}</h3><span>เสร็จ ${dn}/${all.length}</span></div>`+(r.map(x=>`<article>${x.img!=null?`<button class="th" data-img="${x.img}" aria-label="ขยายรูป ${P[x.img][1]}"><img src="${P[x.img][0]}" alt=""${x.img===3?' style="object-position:50% 80%"':''}></button>`:''}<div class="tg"><span class="st ${cl(x.s)}">${x.s}</span><span class="pr p${['สูง','กลาง','ต่ำ'].indexOf(x.p)}">สำคัญ${x.p}</span></div><h4>${x.t}</h4><p class="mute">${x.k} · ผู้รับผิดชอบ: ${x.o}</p>${x.n?`<p class="n">${esc(x.n)}</p>`:''}<div class="ft"><span class="mute">${x.at?'อัปเดต '+esc(new Date(x.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})):''}</span>${admin?`<button data-e="${x.id}" aria-label="อัปเดต ${x.t}">อัปเดต</button>`:''}</div></article>`).join('')||'<p class="em">ไม่มีงานในตัวกรองนี้</p>')+'</section>'}).join('');
 }
 $('ph').innerHTML=P.slice(0,3).map((p,i)=>`<div><button data-img="${i}" aria-label="ขยายรูป ${p[1]}"><img src="${p[0]}" alt="${p[1]}" loading="lazy"></button><div><h3>${p[1]}</h3><p>${p[2]}</p></div></div>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.e)edit(b.dataset.e);
  if(b.dataset.img){const p=P[b.dataset.img],i=$('big').querySelector('img');i.src=p[0];i.alt=p[1];$('big').showModal()}
  if(b.dataset.f){filt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();if(!$('home').hidden)location.hash='all-tasks'}});
 $('big').querySelector('button').onclick=()=>$('big').close();
 const V={'overview':'home','all-tasks':'tasks','photos':'pics','to-confirm':'chk'};
 function view(){let h=location.hash.slice(1);if(!V[h]||!$(V[h]))h='overview';for(const k in V)if($(V[k]))$(V[k]).hidden=k!==h;$('f').hidden=h==='photos'||h==='to-confirm';
  document.querySelectorAll('#nav a').forEach(x=>x.hash==='#'+h?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));scrollTo(0,0)}
-addEventListener('hashchange',view);draw();view();
+addEventListener('hashchange',view);// สิทธิ์จริงตรวจที่ฐานข้อมูล (RLS) ปุ่มในหน้านี้เป็นแค่การแสดงผล
+const call=(p,o={},t)=>fetch(API+p,{cache:'no-store',...o,headers:{apikey:KEY,'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{}),...o.headers}});
+function setSes(d){ses=d?{a:d.access_token,r:d.refresh_token,x:Date.now()+d.expires_in*1000,u:String(d.user?.email||'').split('@')[0].toLowerCase()}:null;
+ try{ses?sessionStorage.setItem(SK,JSON.stringify(ses)):sessionStorage.removeItem(SK)}catch(e){}ui()}
+function ui(){admin=!!(ses&&ADM[ses.u]);$('who').textContent=admin?'แอดมิน: '+ADM[ses.u]:'';$('adm').textContent=admin?'ออกจากระบบ':'เข้าสู่ระบบแอดมิน';draw()}
+async function token(){if(ses.x-Date.now()>60000)return ses.a;const q=await call('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:ses.r})});if(!q.ok){if(q.status<500&&q.status!==429){setSes(null);throw Error('login')}throw Error('net')}setSes(await q.json());return ses.a}
+async function load(){try{const q=await call('/rest/v1/ps96_progress?select=task_id,status,note,updated_at');if(!q.ok)throw 0;const l=await q.json();U={};let m=Date.parse('2026-12-28T00:00:00+07:00');for(const x of l){const t=Date.parse(x.updated_at);U[x.task_id]={status:x.status,note:x.note,at:t};m=Math.max(m,t)}
+ $('msg').textContent='ข้อมูลล่าสุด '+new Date(m).toLocaleDateString('th-TH',{dateStyle:'long'});draw();return true}catch(e){$('msg').textContent='โหลดข้อมูลล่าสุดไม่ได้ กำลังแสดงข้อมูลเดิม';return false}}
+$('es').innerHTML=S.map(s=>`<option>${s}</option>`).join('');
+async function edit(id){if(!admin)return;await load();const t=T.find(x=>x.id===id);if(!t)return;const x=get(t);cur=id;$('et').textContent=t.t;$('es').value=x.s;$('en').value=x.n;$('ee').textContent='';if(!$('ed').open)$('ed').showModal()}
+$('cx').onclick=()=>$('ed').close();$('lx').onclick=()=>$('lg').close();$('lg').addEventListener('close',()=>{$('lp').value=''});
+$('adm').onclick=()=>{if(admin){const a=ses.a;setSes(null);call('/auth/v1/logout?scope=local',{method:'POST'},a).catch(()=>{});return}$('le').textContent='';$('lg').showModal()};
+$('lf').onsubmit=async e=>{e.preventDefault();const b=$('lgo'),u=$('lu').value.trim().toLowerCase();b.disabled=true;$('le').textContent='กำลังเข้าสู่ระบบ…';
+ try{if(!ADM[u]){$('le').textContent='บัญชีนี้ไม่มีสิทธิ์อัปเดตหน้านี้'}else{const q=await call('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:u+'@mdm-holm.com',password:$('lp').value})});
+ if(q.ok){setSes(await q.json());$('lg').close();location.hash='all-tasks'}else $('le').textContent=q.status===429?'ลองหลายครั้งเกินไป รอสักครู่แล้วลองใหม่':q.status<500?'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง':'ระบบขัดข้อง ลองใหม่อีกครั้ง'}}catch(x){$('le').textContent='เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'}b.disabled=false};
+$('save').onclick=async()=>{const b=$('save');b.disabled=true;$('ee').textContent='กำลังบันทึก…';
+ try{const t=await token(),q=await call('/rest/v1/ps96_progress?on_conflict=task_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({task_id:cur,status:$('es').value,note:$('en').value.trim(),updated_at:'now'})},t);
+ if(!q.ok)throw Error(q.status===401||q.status===403?'perm':'net');await load();$('ed').close()}catch(x){$('ee').textContent=x.message==='login'?'หมดเวลาเข้าใช้งาน คัดลอกข้อความไว้แล้วเข้าสู่ระบบใหม่':x.message==='perm'?'บัญชีนี้ไม่มีสิทธิ์บันทึก':'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'}b.disabled=false};
+try{ses=JSON.parse(sessionStorage.getItem(SK))}catch(e){}
+ui();view();load();setInterval(()=>{if(!document.hidden&&!$('ed').open)load()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('ed').open)load()});
 }
 </script></body></html>
